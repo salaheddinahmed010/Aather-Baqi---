@@ -79,7 +79,7 @@ addEventListener('hashchange',show);show();
 <script>
 (function(){
 var S=document.getElementById('intro');
-if(location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches){S.remove();return}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){S.remove();return}
 var C=S.querySelector('canvas'),g=C.getContext('2d'),W=innerWidth,H=innerHeight,R=Math.min(W,H)*.32,d=devicePixelRatio||1,cy=H*.42,TAU=Math.PI*2,id,t0,P=[];
 C.width=W*d;C.height=H*d;g.setTransform(d,0,0,d,0,0);document.body.style.overflow='hidden';
 var I=APPS.map(function(a){var i=new Image;i.src=a.icon;return i});
