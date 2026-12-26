@@ -37,6 +37,8 @@ nav a{flex:1;text-align:center;font-size:.75rem;font-weight:700;color:var(--mu)}
 .go{flex:1;min-width:0}.btn,.dl,.wa{font-size:1.05rem;font-weight:800;box-shadow:0 2px 6px #0003}.btn{padding:10px 24px;border-radius:30px;flex:none}.head .dl{font-size:1.2rem;padding:13px}
 .btn:active,.dl:active{background:#00573f}a:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
 </style></head><body>
+<div id="intro"><canvas></canvas><div>أثر باقي<small>5 تطبيقات مجانية</small></div></div>
+<style>#intro{position:fixed;inset:0;z-index:9;background:radial-gradient(#0f5c46,#020f0a);overflow:hidden;transition:opacity .4s}#intro canvas{width:100%;height:100%}#intro>div{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#ffe38a;font-size:2rem;font-weight:800;animation:introT 1s 3s both}#intro small{display:block;font-size:1rem;color:#fff}@keyframes introT{from{opacity:0;transform:translateY(30px)}}</style>
 <header><div class="bar"><b>آثــــر بـــاقـــى &amp; Aather Baqi</b></div>
 </header>
 <main>
@@ -73,5 +75,25 @@ counts();
 var f=document.querySelector('iframe');if(v){if(!f.src)f.src='https://www.youtube.com/embed/Hy6gV-kJ414?playsinline=1&rel=0'}else f.removeAttribute('src');
 if(a||v)scrollTo(0,0);else if(h&&h!=='top'&&$(h))$(h).scrollIntoView();else if(h==='top')scrollTo(0,0)}
 addEventListener('hashchange',show);show();
+</script>
+<script>
+(function(){
+var S=document.getElementById('intro');
+if(location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches){S.remove();return}
+var C=S.querySelector('canvas'),g=C.getContext('2d'),W=innerWidth,H=innerHeight,R=Math.min(W,H)*.32,d=devicePixelRatio||1,cy=H*.42,TAU=Math.PI*2,id,t0,P=[];
+C.width=W*d;C.height=H*d;g.setTransform(d,0,0,d,0,0);document.body.style.overflow='hidden';
+var I=APPS.map(function(a){var i=new Image;i.src=a.icon;return i});
+for(var n=0;n<260;n++)P.push({a:Math.random()*TAU,q:Math.random()});
+function ease(v){v=Math.max(0,Math.min(1,v));return 1-Math.pow(1-v,3)}
+function img(i,x,y,z,a){if(z<1||!I[i].complete)return;g.save();g.globalAlpha=Math.max(0,Math.min(1,a));g.beginPath();if(g.roundRect)g.roundRect(x-z/2,y-z/2,z,z,z*.24);else g.rect(x-z/2,y-z/2,z,z);g.clip();g.drawImage(I[i],x-z/2,y-z/2,z,z);g.restore()}
+function draw(t){var sp=t<2.6?t:2.6+(t-2.6)*.15,i,k;g.clearRect(0,0,W,H);
+P.forEach(function(p){var z=1-((p.q+sp*.6)%1),r=30/(z+.05),e=r*1.25;g.strokeStyle='rgba(255,220,130,'+(1-z)+')';g.beginPath();g.moveTo(W/2+Math.cos(p.a)*r,cy+Math.sin(p.a)*r);g.lineTo(W/2+Math.cos(p.a)*e,cy+Math.sin(p.a)*e);g.stroke()});
+for(i=0;i<5;i++){k=(t-i*.4)/.9;if(k>0&&k<1){var q=i*2.4;img(i,W/2+Math.cos(q)*k*k*W,cy+Math.sin(q)*k*k*W,20+k*k*260,1-k*k)}}
+img(0,W/2,cy,R*1.3*ease((t-2.5)/.6),t-2.5);
+for(i=0;i<5;i++){k=ease((t-3-i*.1)/.9);var a=i*TAU/5-TAU/4+t*.3;img(i,W/2+Math.cos(a)*R*k,cy+Math.sin(a)*R*k,66*k,1)}}
+function close(){if(!id)return;cancelAnimationFrame(id);id=0;clearTimeout(end);document.body.style.overflow='';S.style.opacity=0;setTimeout(function(){S.remove()},400)}
+(function f(ts){t0=t0||ts||0;draw(ts?(ts-t0)/1000:0);id=requestAnimationFrame(f)})();
+var end=setTimeout(close,5000);S.onclick=close;addEventListener('hashchange',close);
+})();
 </script>
 </body></html>
